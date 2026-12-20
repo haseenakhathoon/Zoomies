@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Zoomies</title>
-<meta name="claude:search" content="Zoomies turns the distance of a run into silly, wholesome equivalents like carrots, corgis or blue whales, and makes a shareable gingham-patterned card for Instagram, as a 4:5 feed post or a 9:16 story. Type in a distance in km or miles, pick a unit or add your own object, set the run date, and press and hold the card to save it. Sharp gingham-and-pastel look with bold type.">
+<meta name="claude:search" content="Zoomies turns the distance of a run into silly, wholesome equivalents like carrots, corgis or blue whales, and makes a shareable gingham-patterned card for Instagram, as a 4:5 feed post or a 9:16 story. Type in a distance in km or miles, pick a unit or add your own object, set the run date, and press and hold the card to save it. Hand-drawn zine look with a paper background, typewriter type, sketchy colorful illustrations, tilted labels and a gingham tape accent.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#f3f0ff;--ink:#2b2350;--mute:#6e66a0;--panel:#fff;--line:#ddd7fb;--acc:#ff6b4a;--accink:#fff;
@@ -75,26 +75,51 @@ var km=true,sel=0,fh=1350,$=function(i){return document.getElementById(i)};
 function meters(){var v=parseFloat($("d").value.replace(",","."));if(!(v>0))return 0;return v*(km?1000:1609.344)}
 function fmt(n){if(n>=100)return Math.round(n).toLocaleString("en-US");if(n>=10)return (Math.round(n*10)/10).toLocaleString("en-US");return (Math.round(n*100)/100).toLocaleString("en-US")}
 function chips(){$("chips").innerHTML="";$("cf").hidden=sel>=0;var cb=document.createElement("button");cb.className="chip";cb.setAttribute("aria-pressed",sel<0);cb.textContent="✏️ your own";cb.onclick=function(){sel=-1;chips();draw();$("cn").focus()};$("chips").appendChild(cb);U.forEach(function(u,i){var b=document.createElement("button");b.className="chip";b.setAttribute("aria-pressed",i===sel);b.textContent=u.e+" "+u.k;b.onclick=function(){sel=i;chips();draw()};$("chips").appendChild(b)})}
+var MF='ui-monospace,"SF Mono",Menlo,"Courier New",monospace';
+var ART={
+carrot:[[[[16,40],[40,18],[90,92]],1,"#ff8a3d"],[[[40,18],[30,6],[44,10],[52,2],[54,16]],1,"#5cb85c"],[[[34,44],[44,52]],0],[[[48,58],[58,66]],0]],
+banana:[[[[16,70],[30,86],[62,84],[86,56],[90,30],[80,28],[74,52],[56,70],[30,68]],1,"#ffd23f"],[[[90,30],[88,18],[80,22],[80,28]],1,"#b5793e"]],
+baguette:[[[[16,64],[24,52],[78,18],[90,26],[84,40],[30,76],[18,74]],1,"#e8a15c"],[[[34,56],[42,44]],0],[[[48,50],[56,38]],0],[[[62,40],[68,30]],0]],
+corgi:[[[[24,50],[78,50],[78,72],[24,72]],1,"#e8a15c"],[[[62,30],[84,28],[90,46],[78,56],[62,50]],1,"#e8a15c"],[[[64,30],[66,12],[74,28]],1,"#b5793e"],[[[76,28],[84,12],[86,30]],1,"#b5793e"],[[[32,72],[32,90]],0],[[[44,72],[44,90]],0],[[[62,72],[62,90]],0],[[[72,72],[72,90]],0],[[[24,56],[12,46]],0],[[[80,38],[81,39]],0]],
+giraffe:[[[[22,58],[60,58],[60,84],[22,84]],1,"#ffd23f"],[[[48,58],[56,14],[68,14],[64,58]],1,"#ffd23f"],[[[56,14],[56,6],[78,8],[76,16],[68,14]],1,"#ffd23f"],[[[26,84],[26,98]],0],[[[38,84],[38,98]],0],[[[52,84],[52,98]],0],[[[58,84],[58,98]],0],[[[30,64],[36,64],[36,70],[30,70]],1,"#b5793e"],[[[44,70],[50,70],[50,76],[44,76]],1,"#b5793e"],[[[56,36],[62,36],[62,42],[56,42]],1,"#b5793e"]],
+bus:[[[[8,30],[92,30],[92,76],[8,76]],1,"#ffd23f"],[[[14,38],[30,38],[30,52],[14,52]],1,"#4fa8ff"],[[[36,38],[52,38],[52,52],[36,52]],1,"#4fa8ff"],[[[58,38],[74,38],[74,52],[58,52]],1,"#4fa8ff"],[[[8,60],[92,60]],0],[[[22,76],[30,76],[34,84],[30,92],[22,92],[18,84]],1,"#1b1630"],[[[70,76],[78,76],[82,84],[78,92],[70,92],[66,84]],1,"#1b1630"]],
+whale:[[[[8,50],[30,34],[62,34],[84,50],[92,36],[96,60],[84,62],[70,72],[40,72],[16,62]],1,"#4fa8ff"],[[[40,34],[40,16]],0],[[[34,24],[40,16],[46,24]],0],[[[20,62],[70,64]],0],[[[26,48],[27,49]],0]],
+tower:[[[[50,4],[62,40],[74,96],[60,96],[50,70],[40,96],[26,96],[38,40]],1,"#9b7bff"],[[[38,40],[62,40]],0],[[[32,66],[68,66]],0],[[[42,28],[58,28]],0]]
+};
+function mk(s){return function(){s=(s*9301+49297)%233280;return s/233280}}
+function pth(x,pts,cl,ox,oy,X,Y,S,rn){var p=pts.map(function(q){return[X+q[0]*S+ox+(rn()-.5)*5,Y+q[1]*S+oy+(rn()-.5)*5]});x.beginPath();x.moveTo(p[0][0],p[0][1]);for(var i=1;i<p.length;i++){x.quadraticCurveTo(p[i-1][0],p[i-1][1],(p[i-1][0]+p[i][0])/2,(p[i-1][1]+p[i][1])/2)}x.lineTo(p[p.length-1][0],p[p.length-1][1]);if(cl)x.closePath()}
+function art(x,k,X,Y,S,INK){var rn=mk(7);(ART[k]||[]).forEach(function(sh){if(sh[2]){x.fillStyle=sh[2];pth(x,sh[0],sh[1],8,7,X,Y,S,rn);x.fill()}x.strokeStyle=INK;x.lineWidth=5;x.lineCap="round";x.lineJoin="round";pth(x,sh[0],sh[1],0,0,X,Y,S,rn);x.stroke()})}
+function tbox(x,cx,cy,w,h,a,f,INK){x.save();x.translate(cx,cy);x.rotate(a*Math.PI/180);x.fillStyle=f;x.fillRect(-w/2,-h/2,w,h);x.strokeStyle=INK;x.lineWidth=3.5;x.strokeRect(-w/2,-h/2,w,h)}
+function smiley(x,cx,cy,r,INK){x.strokeStyle=INK;x.lineWidth=4;x.lineCap="round";x.beginPath();x.arc(cx,cy,r,0,7);x.stroke();x.beginPath();x.arc(cx,cy+r*.1,r*.55,.2,Math.PI-.2);x.stroke();x.fillStyle=INK;x.fillRect(cx-r*.4,cy-r*.4,5,8);x.fillRect(cx+r*.25,cy-r*.4,5,8)}
+function ast(x,cx,cy,r,INK){x.strokeStyle=INK;x.lineWidth=6;x.lineCap="round";for(var i=0;i<3;i++){var a=i*Math.PI/3+.2;x.beginPath();x.moveTo(cx-Math.cos(a)*r,cy-Math.sin(a)*r);x.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);x.stroke()}}
+function tape(x,cx,cy,a,c){x.save();x.translate(cx,cy);x.rotate(a*Math.PI/180);var w=190,h=54;x.fillStyle="#fff";x.fillRect(-w/2,-h/2,w,h);x.fillStyle=c;x.globalAlpha=.5;for(var i=-w/2;i<w/2;i+=28)x.fillRect(i,-h/2,Math.min(14,w/2-i),h);for(var j=-h/2;j<h/2;j+=28)x.fillRect(-w/2,j,w,Math.min(14,h/2-j));x.globalAlpha=1;x.restore()}
 function draw(){
 var y0=window.pageYOffset,m=meters(),c=$("card");
 if(!m){c.innerHTML='<div class="err">Enter a distance above to see your card.</div>';return}
-var u=cur(),cmsg=$("cmsg");cmsg.textContent=u.err||"";if(u.err){c.innerHTML="";var ed=document.createElement("div");ed.className="err";ed.textContent=u.err;c.appendChild(ed);return}var n=m/u.m;if(n<0.01||n>1e12){cmsg.textContent=n<0.01?"Your run is tiny next to that object. Try something smaller.":"That’s too many to count. Try something bigger.";c.innerHTML='<div class="err">Pick a different object.</div>';return}var W=1080,H=fh,cv=document.createElement("canvas");cv.width=W;cv.height=H;var x=cv.getContext("2d");
-gingham(x,W,H,u.b);
-var seed=sel*7+3;function r(){seed=(seed*9301+49297)%233280;return seed/233280}
-x.textAlign="center";x.textBaseline="middle";x.translate(0,(H-1350)/2);
-
-x.globalAlpha=1;
-var INK="#1b1630",F='"Helvetica Neue",Arial,sans-serif';x.fillStyle=INK;x.fillRect(114,174,900,1050);x.fillStyle="#fff";x.fillRect(90,150,900,1050);x.lineWidth=12;x.strokeStyle=INK;x.strokeRect(90,150,900,1050);x.textAlign="left";x.textBaseline="alphabetic";
-var lab=fmt(km?m/1000:m/1609.344)+(km?" km":" mi");x.font="800 44px "+F;var lw=x.measureText(lab).width;x.fillStyle=INK;x.fillRect(150,215,lw+48,76);x.fillStyle="#fff";x.fillText(lab,174,268);var dd=dtxt();if(dd){x.font="600 38px "+F;x.fillStyle=INK;x.fillText(dd,150+lw+48+28,268)}
-x.save();x.translate(830,350);x.rotate(.14);x.font="230px serif";x.textAlign="center";x.textBaseline="middle";x.fillText(u.e,0,0);x.restore();x.textAlign="left";x.textBaseline="alphabetic";
-var t=fmt(n),fs=260;x.font="900 "+fs+"px "+F;
-while(x.measureText(t).width>780&&fs>60){fs-=6;x.font="900 "+fs+"px "+F}
-x.fillStyle=INK;x.font="600 46px "+F;x.fillText("I ran the distance of",150,540);x.font="900 "+fs+"px "+F;x.fillText(t,150,770);
-var us=84;x.font="900 "+us+"px "+F;while(x.measureText(u.s).width>780&&us>40){us-=4;x.font="900 "+us+"px "+F}var uw=x.measureText(u.s).width;x.fillStyle=u.b;x.fillRect(142,840,uw+16,us+26);x.fillStyle=INK;x.fillText(u.s,150,840+us+4);
-x.fillStyle=INK;x.fillRect(150,985,780,8);x.font="600 48px "+F;x.fillText(u.t,150,1070);
-x.font="600 32px "+F;x.fillStyle=INK;x.fillText("made with",150,1146);var mw=x.measureText("made with").width;x.font="900 36px "+F;var zw=x.measureText("zoomies").width;x.fillRect(150+mw+16,1098,zw+36,64);x.fillStyle="#fff";x.fillText("zoomies",150+mw+34,1146);
+var u=cur(),cmsg=$("cmsg");cmsg.textContent=u.err||"";
+if(u.err){c.innerHTML="";var ed=document.createElement("div");ed.className="err";ed.textContent=u.err;c.appendChild(ed);return}
+var n=m/u.m;if(n<0.01||n>1e12){cmsg.textContent=n<0.01?"Your run is tiny next to that object. Try something smaller.":"That\u2019s too many to count. Try something bigger.";c.innerHTML='<div class="err">Pick a different object.</div>';return}
+var W=1080,H=fh,cv=document.createElement("canvas");cv.width=W;cv.height=H;var x=cv.getContext("2d"),INK="#1b1630",PAP="#f3f1e8";
+x.fillStyle="#e6e3d8";x.fillRect(0,0,W,H);var rs=mk(5);x.fillStyle="rgba(60,50,30,.08)";for(var i=0;i<600;i++)x.fillRect(rs()*W,rs()*H,2+rs()*3,2);
+x.translate(0,(H-1350)/2);x.textAlign="left";x.textBaseline="alphabetic";
+var dd=dtxt();if(dd){x.fillStyle=INK;x.font="600 30px "+MF;x.fillText(dd,90,120);x.fillRect(90,128,x.measureText(dd).width,3)}
+var lab=fmt(km?m/1000:m/1609.344)+(km?" km":" mi"),lf=66;x.font="800 "+lf+"px "+MF;
+while(x.measureText(lab).width+150>480&&lf>28){lf-=4;x.font="800 "+lf+"px "+MF}
+var tw=x.measureText(lab).width+150;tbox(x,90+tw/2,250,tw,120,-4,PAP,INK);smiley(x,-tw/2+52,0,24,INK);x.fillStyle=INK;x.font="800 "+lf+"px "+MF;x.fillText(lab,-tw/2+96,lf*.33);x.restore();
+x.strokeStyle=INK;x.lineWidth=4;x.lineCap="round";x.beginPath();x.moveTo(250,330);x.bezierCurveTo(300,420,420,430,500,380);x.stroke();x.beginPath();x.moveTo(478,378);x.lineTo(502,378);x.lineTo(492,400);x.stroke();
+x.save();x.translate(790,370);x.rotate(.035);x.fillStyle=u.a;x.fillRect(-190,-185,380,370);x.strokeStyle=INK;x.lineWidth=3.5;x.strokeRect(-190,-185,380,370);
+if(ART[u.k])art(x,u.k,-160,-165,3.2,INK);else{x.font="210px serif";x.textAlign="center";x.textBaseline="middle";x.rotate(-.1);x.fillText(u.e,0,0)}
+x.restore();x.textAlign="left";x.textBaseline="alphabetic";tape(x,640,198,-38,u.b);
+x.fillStyle=INK;x.font="600 38px "+MF;x.fillText("I ran the distance of",90,640);
+var t=fmt(n),fs=230;x.font="900 "+fs+"px "+MF;while(x.measureText(t).width>900&&fs>50){fs-=6;x.font="900 "+fs+"px "+MF}
+x.fillText(t,90,640+fs*.78+20);
+var us=76;x.font="800 "+us+"px "+MF;while(x.measureText(u.s).width>790&&us>34){us-=4;x.font="800 "+us+"px "+MF}
+var uw=x.measureText(u.s).width+70;tbox(x,90+uw/2,935,uw,us+46,1.5,u.a,INK);x.fillStyle=INK;x.font="800 "+us+"px "+MF;x.fillText(u.s,-uw/2+35,us*.34);x.restore();
+ast(x,112,1068,16,INK);x.fillStyle=INK;x.font="600 34px "+MF;x.fillText(u.t,150,1080);
+x.font="600 30px "+MF;var a1="made with ",aw=x.measureText(a1).width;x.font="900 30px "+MF;var bw=aw+x.measureText("zoomies").width+60;
+tbox(x,90+bw/2,1160,bw,70,-2,"#fff",INK);x.fillStyle=INK;x.font="600 30px "+MF;x.fillText(a1,-bw/2+30,11);x.font="900 30px "+MF;x.fillText("zoomies",-bw/2+30+aw,11);x.restore();
+smiley(x,950,1160,28,INK);
 var im=new Image();im.alt="Run card: "+fmt(n)+" "+u.s;im.src=cv.toDataURL("image/png");im.width=W;im.height=H;c.innerHTML="";c.appendChild(im);window._png=im.src;window.scrollTo(0,y0)}
-function gingham(x,W,H,c){var s=60;x.fillStyle="#fff";x.fillRect(0,0,W,H);x.fillStyle=c;x.globalAlpha=.38;for(var i=0;i<W;i+=2*s)x.fillRect(i,0,s,H);for(var j=0;j<H;j+=2*s)x.fillRect(0,j,W,s);x.globalAlpha=1}
 function darker(h){var n=parseInt(h.slice(1),16),R=(n>>16)*.62|0,G=(n>>8&255)*.62|0,B=(n&255)*.62|0;return "rgb("+R+","+G+","+B+")"}
 function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
 function first(s){if(window.Intl&&Intl.Segmenter){var it=new Intl.Segmenter().segment(s)[Symbol.iterator]().next();return it.done?"":it.value.segment}return Array.from(s)[0]||""}
