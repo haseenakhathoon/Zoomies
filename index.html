@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Zoomies</title>
-<meta name="claude:search" content="Zoomies turns the distance of a run into silly, wholesome equivalents like carrots, corgis or blue whales, and makes a shareable gingham-patterned card for Instagram, as a 4:5 feed post or a 9:16 story. Type in a distance in km or miles, pick a unit or add your own object, set the run date, and press and hold the card to save it. Hand-drawn zine look with a paper background, typewriter type, sketchy colorful illustrations, tilted labels and a gingham tape accent.">
+<meta name="claude:search" content="Zoomies turns the distance of a run into silly, wholesome equivalents like falafels, croissants or the Burj Khalifa, and makes a shareable gingham-patterned card for Instagram, as a 4:5 feed post or a 9:16 story. Type in a distance in km or miles, pick a unit or add your own object, set the run date, and press and hold the card to save it. Hand-drawn zine look with a paper background, typewriter type, sketchy colorful illustrations, tilted labels and a gingham tape accent.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#f3f0ff;--ink:#2b2350;--mute:#6e66a0;--panel:#fff;--line:#ddd7fb;--acc:#ff6b4a;--accink:#fff;
@@ -63,28 +63,22 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-of
 </main>
 <script>
 var U=[
-{k:"carrot",e:"🥕",s:"carrots",m:0.18,a:"#ffb36b",b:"#ff7a45",t:"The rabbits are nervous."},
-{k:"banana",e:"🍌",s:"bananas",m:0.2,a:"#fff176",b:"#ffc83d",t:"Potassium: replenished."},
-{k:"baguette",e:"🥖",s:"baguettes",m:0.65,a:"#ffd9a0",b:"#e8a15c",t:"Carbs: earned."},
-{k:"corgi",e:"🐕",s:"corgis",m:0.7,a:"#ffc9de",b:"#ff8fb8",t:"Short legs. Long way."},
-{k:"giraffe",e:"🦒",s:"giraffes",m:5.5,a:"#d6f5a8",b:"#8fd45b",t:"Measured standing up."},
-{k:"bus",e:"🚌",s:"school buses",m:12,a:"#ffe27a",b:"#ffb800",t:"No stops. No traffic."},
-{k:"whale",e:"🐋",s:"blue whales",m:25,a:"#a8e4ff",b:"#4fa8ff",t:"Moby who?"},
-{k:"tower",e:"🗼",s:"Eiffel Towers",m:330,a:"#d9c8ff",b:"#9b7bff",t:"Stacked. Gustave approves."}];
+{k:"falafel",e:"🧆",s:"falafels",m:0.045,a:"#d6f5a8",b:"#8fd45b",t:"Chickpeas, but make it cardio."},
+{k:"Thor",e:"⚡",s:"Thors",m:1.98,a:"#a8e4ff",b:"#4fa8ff",t:"Worthy."},
+{k:"Burj Khalifa",e:"🏙️",s:"Burj Khalifas",m:828,a:"#d9c8ff",b:"#9b7bff",t:"Elevator not included."},
+{k:"croissant",e:"🥐",s:"croissants",m:0.15,a:"#ffe27a",b:"#ffb800",t:"Butter? Absolutely."},
+{k:"Haseena",e:"🏃‍♀️",s:"Haseenas",m:1.62,a:"#ffc9de",b:"#ff8fb8",t:"Yes, I am the unit."}];
 var km=true,sel=0,fh=1350,$=function(i){return document.getElementById(i)};
 function meters(){var v=parseFloat($("d").value.replace(",","."));if(!(v>0))return 0;return v*(km?1000:1609.344)}
 function fmt(n){if(n>=100)return Math.round(n).toLocaleString("en-US");if(n>=10)return (Math.round(n*10)/10).toLocaleString("en-US");return (Math.round(n*100)/100).toLocaleString("en-US")}
 function chips(){$("chips").innerHTML="";$("cf").hidden=sel>=0;var cb=document.createElement("button");cb.className="chip";cb.setAttribute("aria-pressed",sel<0);cb.textContent="✏️ your own";cb.onclick=function(){sel=-1;chips();draw();$("cn").focus()};$("chips").appendChild(cb);U.forEach(function(u,i){var b=document.createElement("button");b.className="chip";b.setAttribute("aria-pressed",i===sel);b.textContent=u.e+" "+u.k;b.onclick=function(){sel=i;chips();draw()};$("chips").appendChild(b)})}
 var MF='ui-monospace,"SF Mono",Menlo,"Courier New",monospace';
 var ART={
-carrot:[[[[16,40],[40,18],[90,92]],1,"#ff8a3d"],[[[40,18],[30,6],[44,10],[52,2],[54,16]],1,"#5cb85c"],[[[34,44],[44,52]],0],[[[48,58],[58,66]],0]],
-banana:[[[[16,70],[30,86],[62,84],[86,56],[90,30],[80,28],[74,52],[56,70],[30,68]],1,"#ffd23f"],[[[90,30],[88,18],[80,22],[80,28]],1,"#b5793e"]],
-baguette:[[[[16,64],[24,52],[78,18],[90,26],[84,40],[30,76],[18,74]],1,"#e8a15c"],[[[34,56],[42,44]],0],[[[48,50],[56,38]],0],[[[62,40],[68,30]],0]],
-corgi:[[[[24,50],[78,50],[78,72],[24,72]],1,"#e8a15c"],[[[62,30],[84,28],[90,46],[78,56],[62,50]],1,"#e8a15c"],[[[64,30],[66,12],[74,28]],1,"#b5793e"],[[[76,28],[84,12],[86,30]],1,"#b5793e"],[[[32,72],[32,90]],0],[[[44,72],[44,90]],0],[[[62,72],[62,90]],0],[[[72,72],[72,90]],0],[[[24,56],[12,46]],0],[[[80,38],[81,39]],0]],
-giraffe:[[[[22,58],[60,58],[60,84],[22,84]],1,"#ffd23f"],[[[48,58],[56,14],[68,14],[64,58]],1,"#ffd23f"],[[[56,14],[56,6],[78,8],[76,16],[68,14]],1,"#ffd23f"],[[[26,84],[26,98]],0],[[[38,84],[38,98]],0],[[[52,84],[52,98]],0],[[[58,84],[58,98]],0],[[[30,64],[36,64],[36,70],[30,70]],1,"#b5793e"],[[[44,70],[50,70],[50,76],[44,76]],1,"#b5793e"],[[[56,36],[62,36],[62,42],[56,42]],1,"#b5793e"]],
-bus:[[[[8,30],[92,30],[92,76],[8,76]],1,"#ffd23f"],[[[14,38],[30,38],[30,52],[14,52]],1,"#4fa8ff"],[[[36,38],[52,38],[52,52],[36,52]],1,"#4fa8ff"],[[[58,38],[74,38],[74,52],[58,52]],1,"#4fa8ff"],[[[8,60],[92,60]],0],[[[22,76],[30,76],[34,84],[30,92],[22,92],[18,84]],1,"#1b1630"],[[[70,76],[78,76],[82,84],[78,92],[70,92],[66,84]],1,"#1b1630"]],
-whale:[[[[8,50],[30,34],[62,34],[84,50],[92,36],[96,60],[84,62],[70,72],[40,72],[16,62]],1,"#4fa8ff"],[[[40,34],[40,16]],0],[[[34,24],[40,16],[46,24]],0],[[[20,62],[70,64]],0],[[[26,48],[27,49]],0]],
-tower:[[[[50,4],[62,40],[74,96],[60,96],[50,70],[40,96],[26,96],[38,40]],1,"#9b7bff"],[[[38,40],[62,40]],0],[[[32,66],[68,66]],0],[[[42,28],[58,28]],0]]
+falafel:[[[[34,30],[40,16],[52,10],[64,16],[68,30],[62,42],[50,46],[40,42]],1,"#c98b4a"],[[[14,60],[20,44],[34,38],[48,44],[54,60],[48,76],[34,82],[20,76]],1,"#c98b4a"],[[[50,56],[56,42],[68,36],[80,42],[86,56],[80,70],[68,76],[56,70]],1,"#c98b4a"],[[[26,58],[28,60]],0],[[[40,66],[42,68]],0],[[[62,52],[64,54]],0],[[[74,62],[76,64]],0],[[[46,24],[48,26]],0]],
+Thor:[[[[30,28],[70,28],[84,80],[16,80]],1,"#e0463c"],[[[40,64],[50,64],[50,96],[40,96]],1,"#6e66a0"],[[[50,64],[60,64],[60,96],[50,96]],1,"#6e66a0"],[[[38,28],[62,28],[60,64],[40,64]],1,"#5a6a9a"],[[[40,8],[52,6],[60,14],[56,26],[44,26],[38,18]],1,"#ffd9b3"],[[[38,16],[36,6],[48,2],[62,6],[60,18],[56,12],[44,12]],1,"#ffd23f"],[[[44,22],[50,32],[56,22]],1,"#ffd23f"],[[[62,32],[78,26]],0],[[[84,28],[84,62]],0],[[[72,12],[96,12],[96,28],[72,28]],1,"#9aa0ab"]],
+"Burj Khalifa":[[[[50,0],[50,18]],0],[[[47,18],[53,18],[55,30],[45,30]],1,"#9bb7d4"],[[[45,30],[55,30],[58,44],[42,44]],1,"#b9cde3"],[[[42,44],[58,44],[62,60],[38,60]],1,"#9bb7d4"],[[[38,60],[62,60],[68,78],[32,78]],1,"#b9cde3"],[[[32,78],[68,78],[74,96],[26,96]],1,"#9bb7d4"]],
+croissant:[[[[6,62],[22,36],[18,56],[12,70]],1,"#e8a15c"],[[[94,62],[78,36],[82,56],[88,70]],1,"#e8a15c"],[[[22,36],[38,30],[34,62],[18,56]],1,"#e8a15c"],[[[62,30],[78,36],[82,56],[66,62]],1,"#e8a15c"],[[[38,30],[62,30],[66,62],[34,62]],1,"#e8a15c"],[[[42,38],[44,56]],0],[[[56,38],[58,56]],0]],
+Haseena:[[[[26,22],[22,12],[30,10],[28,2],[38,4],[42,-2],[50,4],[58,-2],[62,4],[72,2],[70,10],[78,12],[74,22],[82,28],[74,34],[80,44],[70,44],[70,54],[62,48],[58,40],[42,40],[38,48],[30,54],[30,44],[20,44],[26,34],[18,28]],1,"#2b2230"],[[[34,42],[66,42],[68,64],[32,64]],1,"#fffdf5"],[[[38,48],[62,48],[66,92],[34,92]],1,"#b9cde3"],[[[40,44],[40,50]],0],[[[60,44],[60,50]],0],[[[44,54],[56,54],[56,64],[44,64]],0],[[[38,16],[62,16],[62,32],[50,40],[38,32]],1,"#e0a77b"],[[[38,14],[62,14],[62,18],[58,22],[54,18],[50,22],[46,18],[42,22],[38,18]],1,"#2b2230"],[[[39,24],[46,24],[46,29],[39,29]],0],[[[54,24],[61,24],[61,29],[54,29]],0],[[[46,26],[54,26]],0],[[[44,34],[50,36],[56,34]],0],[[[66,56],[82,56],[82,70],[66,70]],1,"#e8a15c"],[[[66,56],[58,44]],0],[[[34,92],[48,92],[50,98],[32,98]],1,"#8a7a50"],[[[52,92],[66,92],[68,98],[50,98]],1,"#8a7a50"]]
 };
 function mk(s){return function(){s=(s*9301+49297)%233280;return s/233280}}
 function pth(x,pts,cl,ox,oy,X,Y,S,rn){var p=pts.map(function(q){return[X+q[0]*S+ox+(rn()-.5)*5,Y+q[1]*S+oy+(rn()-.5)*5]});x.beginPath();x.moveTo(p[0][0],p[0][1]);for(var i=1;i<p.length;i++){x.quadraticCurveTo(p[i-1][0],p[i-1][1],(p[i-1][0]+p[i][0])/2,(p[i-1][1]+p[i][1])/2)}x.lineTo(p[p.length-1][0],p[p.length-1][1]);if(cl)x.closePath()}
