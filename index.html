@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Zoomies</title>
+<meta name="claude:search" content="Zoomies turns the distance of a run into silly, wholesome equivalents like carrots, corgis or blue whales, and makes a shareable gingham-patterned card for Instagram, as a 4:5 feed post or a 9:16 story. Type in a distance in km or miles, pick a unit or add your own object, set the run date, and press and hold the card to save it. Sharp gingham-and-pastel look with bold type.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f3f0ff;--ink:#2b2350;--mute:#6e66a0;--panel:#fff;--line:#ddd7fb;--acc:#ff6b4a;--accink:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171330;--ink:#f1eeff;--mute:#a9a1d6;--panel:#241e49;--line:#3a3270;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171330;--ink:#f1eeff;--mute:#a9a1d6;--panel:#241e49;--line:#3a3270;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 "Helvetica Neue",system-ui,sans-serif;min-height:100%}
+main{max-width:460px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:30px;margin:0 0 2px;letter-spacing:-.5px}
+.sub{color:var(--mute);margin:0 0 18px}
+.row{display:flex;gap:8px;align-items:stretch}
+input{flex:1;min-width:0;font:inherit;font-size:28px;font-weight:800;padding:10px 14px;border:2px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
+input:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.seg{display:flex;border:2px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;background:none;color:var(--mute);font:inherit;font-weight:700;padding:0 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.fmt{margin-top:10px}.fmt button{flex:1;padding:9px 14px}
+[hidden]{display:none!important}
+.cf{display:grid;gap:8px;margin-top:10px}
+.cf input,.cf select,#dt{font:inherit;font-size:16px;font-weight:600;padding:10px 12px;border:2px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);min-width:0}
+.row2{display:flex;gap:8px}.row2 #cl{flex:1}.row2 #ce{flex:none;width:96px}.row2 select{flex:none}
+#dt{flex:none}.dl{display:flex;align-items:center;gap:10px;margin-top:10px;color:var(--mute);font-weight:600}
+.note{margin:0;color:var(--ink);font-size:14px;font-weight:700}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 6px;scrollbar-width:none}
+.chip{flex:none;border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;padding:6px 12px;font:inherit;font-size:15px;cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--acc);background:var(--acc);color:var(--accink);font-weight:700}
+.card{margin:14px 0;border-radius:6px;overflow:hidden;background:var(--panel);border:2px solid var(--line)}
+.card img{display:block;width:100%;height:auto;-webkit-touch-callout:default}
+.hint{text-align:center;color:var(--mute);font-size:14px;margin:0 0 14px}
+.act{display:flex;gap:8px}
+.act button{flex:1;font:inherit;font-weight:800;padding:13px;border-radius:6px;border:2px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.act .go{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.err{color:var(--mute);text-align:center;padding:40px 16px}
+</style>
+</head>
+<body>
+<main>
+<h1>Zoomies</h1>
+<p class="sub">Type your run. Get something silly to share.</p>
+<div class="row">
+<input id="d" type="text" inputmode="decimal" value="5" aria-label="Distance" autocomplete="off">
+<div class="seg" role="group" aria-label="Unit"><button id="km" aria-pressed="true">km</button><button id="mi" aria-pressed="false">mi</button></div>
+</div>
+<label class="dl">Run date <input type="date" id="dt"></label>
+<div class="seg fmt" role="group" aria-label="Card shape"><button id="f45" aria-pressed="true">Instagram feed</button><button id="f916" aria-pressed="false">Instagram story</button></div>
+<div class="chips" id="chips" role="group" aria-label="Fun unit"></div>
+<div class="cf" id="cf" hidden>
+<input id="cn" type="text" maxlength="28" placeholder="Object name, plural (pizza slices)" aria-label="Object name, plural" autocomplete="off">
+<div class="row2"><input id="cl" type="text" inputmode="decimal" placeholder="Length" aria-label="Object length" autocomplete="off"><select id="cu" aria-label="Length unit"><option value="0.001">mm</option><option value="0.01">cm</option><option value="1" selected>m</option><option value="0.0254">in</option><option value="0.3048">ft</option></select><input id="ce" type="text" placeholder="Emoji" aria-label="Emoji, optional" autocomplete="off"></div>
+<p class="note" id="cmsg" role="status"></p>
+</div>
+<div class="card" id="card"></div>
+<p class="hint">Press and hold the card to save it, then post it.</p>
+<div class="act"><button id="shuf">Surprise me</button><button class="go" id="share">Share card</button></div>
+</main>
+<script>
+var U=[
+{k:"carrot",e:"🥕",s:"carrots",m:0.18,a:"#ffb36b",b:"#ff7a45",t:"The rabbits are nervous."},
+{k:"banana",e:"🍌",s:"bananas",m:0.2,a:"#fff176",b:"#ffc83d",t:"Potassium: replenished."},
+{k:"baguette",e:"🥖",s:"baguettes",m:0.65,a:"#ffd9a0",b:"#e8a15c",t:"Carbs: earned."},
+{k:"corgi",e:"🐕",s:"corgis",m:0.7,a:"#ffc9de",b:"#ff8fb8",t:"Short legs. Long way."},
+{k:"giraffe",e:"🦒",s:"giraffes",m:5.5,a:"#d6f5a8",b:"#8fd45b",t:"Measured standing up."},
+{k:"bus",e:"🚌",s:"school buses",m:12,a:"#ffe27a",b:"#ffb800",t:"No stops. No traffic."},
+{k:"whale",e:"🐋",s:"blue whales",m:25,a:"#a8e4ff",b:"#4fa8ff",t:"Moby who?"},
+{k:"tower",e:"🗼",s:"Eiffel Towers",m:330,a:"#d9c8ff",b:"#9b7bff",t:"Stacked. Gustave approves."}];
+var km=true,sel=0,fh=1350,$=function(i){return document.getElementById(i)};
+function meters(){var v=parseFloat($("d").value.replace(",","."));if(!(v>0))return 0;return v*(km?1000:1609.344)}
+function fmt(n){if(n>=100)return Math.round(n).toLocaleString("en-US");if(n>=10)return (Math.round(n*10)/10).toLocaleString("en-US");return (Math.round(n*100)/100).toLocaleString("en-US")}
+function chips(){$("chips").innerHTML="";$("cf").hidden=sel>=0;var cb=document.createElement("button");cb.className="chip";cb.setAttribute("aria-pressed",sel<0);cb.textContent="✏️ your own";cb.onclick=function(){sel=-1;chips();draw();$("cn").focus()};$("chips").appendChild(cb);U.forEach(function(u,i){var b=document.createElement("button");b.className="chip";b.setAttribute("aria-pressed",i===sel);b.textContent=u.e+" "+u.k;b.onclick=function(){sel=i;chips();draw()};$("chips").appendChild(b)})}
+function draw(){
+var y0=window.pageYOffset,m=meters(),c=$("card");
+if(!m){c.innerHTML='<div class="err">Enter a distance above to see your card.</div>';return}
+var u=cur(),cmsg=$("cmsg");cmsg.textContent=u.err||"";if(u.err){c.innerHTML="";var ed=document.createElement("div");ed.className="err";ed.textContent=u.err;c.appendChild(ed);return}var n=m/u.m;if(n<0.01||n>1e12){cmsg.textContent=n<0.01?"Your run is tiny next to that object. Try something smaller.":"That’s too many to count. Try something bigger.";c.innerHTML='<div class="err">Pick a different object.</div>';return}var W=1080,H=fh,cv=document.createElement("canvas");cv.width=W;cv.height=H;var x=cv.getContext("2d");
+gingham(x,W,H,u.b);
+var seed=sel*7+3;function r(){seed=(seed*9301+49297)%233280;return seed/233280}
+x.textAlign="center";x.textBaseline="middle";x.translate(0,(H-1350)/2);
+
+x.globalAlpha=1;
+var INK="#1b1630",F='"Helvetica Neue",Arial,sans-serif';x.fillStyle=INK;x.fillRect(114,174,900,1050);x.fillStyle="#fff";x.fillRect(90,150,900,1050);x.lineWidth=12;x.strokeStyle=INK;x.strokeRect(90,150,900,1050);x.textAlign="left";x.textBaseline="alphabetic";
+var lab=fmt(km?m/1000:m/1609.344)+(km?" km":" mi");x.font="800 44px "+F;var lw=x.measureText(lab).width;x.fillStyle=INK;x.fillRect(150,215,lw+48,76);x.fillStyle="#fff";x.fillText(lab,174,268);var dd=dtxt();if(dd){x.font="600 38px "+F;x.fillStyle=INK;x.fillText(dd,150+lw+48+28,268)}
+x.save();x.translate(830,350);x.rotate(.14);x.font="230px serif";x.textAlign="center";x.textBaseline="middle";x.fillText(u.e,0,0);x.restore();x.textAlign="left";x.textBaseline="alphabetic";
+var t=fmt(n),fs=260;x.font="900 "+fs+"px "+F;
+while(x.measureText(t).width>780&&fs>60){fs-=6;x.font="900 "+fs+"px "+F}
+x.fillStyle=INK;x.font="600 46px "+F;x.fillText("I ran the distance of",150,540);x.font="900 "+fs+"px "+F;x.fillText(t,150,770);
+var us=84;x.font="900 "+us+"px "+F;while(x.measureText(u.s).width>780&&us>40){us-=4;x.font="900 "+us+"px "+F}var uw=x.measureText(u.s).width;x.fillStyle=u.b;x.fillRect(142,840,uw+16,us+26);x.fillStyle=INK;x.fillText(u.s,150,840+us+4);
+x.fillStyle=INK;x.fillRect(150,985,780,8);x.font="600 48px "+F;x.fillText(u.t,150,1070);
+x.font="600 32px "+F;x.fillStyle=INK;x.fillText("made with",150,1146);var mw=x.measureText("made with").width;x.font="900 36px "+F;var zw=x.measureText("zoomies").width;x.fillRect(150+mw+16,1098,zw+36,64);x.fillStyle="#fff";x.fillText("zoomies",150+mw+34,1146);
+var im=new Image();im.alt="Run card: "+fmt(n)+" "+u.s;im.src=cv.toDataURL("image/png");im.width=W;im.height=H;c.innerHTML="";c.appendChild(im);window._png=im.src;window.scrollTo(0,y0)}
+function gingham(x,W,H,c){var s=60;x.fillStyle="#fff";x.fillRect(0,0,W,H);x.fillStyle=c;x.globalAlpha=.38;for(var i=0;i<W;i+=2*s)x.fillRect(i,0,s,H);for(var j=0;j<H;j+=2*s)x.fillRect(0,j,W,s);x.globalAlpha=1}
+function darker(h){var n=parseInt(h.slice(1),16),R=(n>>16)*.62|0,G=(n>>8&255)*.62|0,B=(n&255)*.62|0;return "rgb("+R+","+G+","+B+")"}
+function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+function first(s){if(window.Intl&&Intl.Segmenter){var it=new Intl.Segmenter().segment(s)[Symbol.iterator]().next();return it.done?"":it.value.segment}return Array.from(s)[0]||""}
+function cur(){if(sel>=0)return U[sel];
+var nm=$("cn").value.trim(),L=parseFloat($("cl").value.replace(",",".")),f=parseFloat($("cu").value),em=first($("ce").value.trim())||"✨";
+if(!nm)return{err:"Name your object (plural), like pizza slices."};
+if(!(L>0))return{err:"Enter the object’s length as a number above 0."};
+var m1=L*f;if(m1<0.000001||m1>100000)return{err:"That length looks off. Try between 0.001 mm and 100 km."};
+var h=0;for(var i=0;i<nm.length;i++)h=(h*31+nm.charCodeAt(i))%9973;
+var p=U[h%U.length],tg=["Nobody asked. Delightful.","Ruler not included.","Science, mostly.","Measured with confidence."];
+return{e:em,s:nm,m:m1,a:p.a,b:p.b,t:tg[h%tg.length]}}
+function today(){var t=new Date();return t.getFullYear()+"-"+("0"+(t.getMonth()+1)).slice(-2)+"-"+("0"+t.getDate()).slice(-2)}
+function dtxt(){var v=$("dt").value;if(!/^\d{4}-\d{2}-\d{2}$/.test(v))return"";var p=v.split("-");return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}
+$("dt").value=today();$("dt").max=today();
+["d","cn","cl","ce","dt"].forEach(function(i){$(i).oninput=draw});$("cu").onchange=draw;
+function fmtSet(h){fh=h;$("f45").setAttribute("aria-pressed",h===1350);$("f916").setAttribute("aria-pressed",h!==1350);draw()}
+$("f45").onclick=function(){fmtSet(1350)};$("f916").onclick=function(){fmtSet(1920)};
+$("km").onclick=function(){km=true;$("km").setAttribute("aria-pressed",true);$("mi").setAttribute("aria-pressed",false);draw()};
+$("mi").onclick=function(){km=false;$("mi").setAttribute("aria-pressed",true);$("km").setAttribute("aria-pressed",false);draw()};
+$("shuf").onclick=function(){var s=sel;while(s===sel)s=Math.floor(Math.random()*U.length);sel=s;chips();draw()};
+$("share").onclick=function(){
+try{fetch(window._png).then(function(r){return r.blob()}).then(function(b){var f=new File([b],"zoomies.png",{type:"image/png"});
+if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f]});
+$("share").textContent="Press and hold the card to save"}).catch(function(){$("share").textContent="Press and hold the card to save"})}
+catch(e){$("share").textContent="Press and hold the card to save"}};
+chips();draw();
+</script>
+</body>
+</html>
