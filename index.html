@@ -58,7 +58,7 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-of
 <p class="note" id="cmsg" role="status"></p>
 </div>
 <div class="card" id="card"></div>
-<p class="hint">Press and hold the card to save it, then post it.</p>
+<p class="hint" id="hint" hidden></p>
 <div class="act"><button id="shuf">Surprise me</button><button class="go" id="share">Share card</button></div>
 </main>
 <script>
@@ -113,7 +113,7 @@ ast(x,112,1068,16,INK);x.fillStyle=INK;x.font="600 34px "+MF;x.fillText(u.t,150,
 x.font="600 30px "+MF;var a1="made with ",aw=x.measureText(a1).width;x.font="900 30px "+MF;var bw=aw+x.measureText("zoomies").width+60;
 tbox(x,90+bw/2,1160,bw,70,-2,"#fff",INK);x.fillStyle=INK;x.font="600 30px "+MF;x.fillText(a1,-bw/2+30,11);x.font="900 30px "+MF;x.fillText("zoomies",-bw/2+30+aw,11);x.restore();
 smiley(x,950,1160,28,INK);
-var im=new Image();im.alt="Run card: "+fmt(n)+" "+u.s;im.src=cv.toDataURL("image/png");im.width=W;im.height=H;c.innerHTML="";c.appendChild(im);window._png=im.src;window.scrollTo(0,y0)}
+var im=new Image();im.alt="Run card: "+fmt(n)+" "+u.s;im.src=cv.toDataURL("image/png");im.width=W;im.height=H;c.innerHTML="";c.appendChild(im);window._png=im.src;window._file=null;cv.toBlob(function(bl){if(bl)window._file=new File([bl],"zoomies.png",{type:"image/png"})},"image/png");window.scrollTo(0,y0)}
 function darker(h){var n=parseInt(h.slice(1),16),R=(n>>16)*.62|0,G=(n>>8&255)*.62|0,B=(n&255)*.62|0;return "rgb("+R+","+G+","+B+")"}
 function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
 function first(s){if(window.Intl&&Intl.Segmenter){var it=new Intl.Segmenter().segment(s)[Symbol.iterator]().next();return it.done?"":it.value.segment}return Array.from(s)[0]||""}
@@ -135,10 +135,13 @@ $("km").onclick=function(){km=true;$("km").setAttribute("aria-pressed",true);$("
 $("mi").onclick=function(){km=false;$("mi").setAttribute("aria-pressed",true);$("km").setAttribute("aria-pressed",false);draw()};
 $("shuf").onclick=function(){var s=sel;while(s===sel)s=Math.floor(Math.random()*U.length);sel=s;chips();draw()};
 $("share").onclick=function(){
-try{fetch(window._png).then(function(r){return r.blob()}).then(function(b){var f=new File([b],"zoomies.png",{type:"image/png"});
-if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f]});
-$("share").textContent="Press and hold the card to save"}).catch(function(){$("share").textContent="Press and hold the card to save"})}
-catch(e){$("share").textContent="Press and hold the card to save"}};
+var h=$("hint");h.hidden=true;
+function fb(){h.textContent="Sharing isn\u2019t available here. Press and hold the card to save it.";h.hidden=false}
+function link(){return navigator.share({title:"Zoomies",text:"My run, in silly units. Try Zoomies!",url:location.href})}
+if(!navigator.share)return fb();
+var f=window._file,wf=f&&navigator.canShare&&navigator.canShare({files:[f]}),p;
+try{p=wf?navigator.share({files:[f]}).catch(function(err){if(err&&err.name==="AbortError")return;return link()}):link()}catch(e){return fb()}
+p.catch(function(err){if(!err||err.name!=="AbortError")fb()})};
 chips();draw();
 </script>
 </body>
