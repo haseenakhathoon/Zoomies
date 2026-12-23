@@ -90,6 +90,7 @@ function tape(x,cx,cy,a,c){x.save();x.translate(cx,cy);x.rotate(a*Math.PI/180);v
 function draw(){
 var y0=window.pageYOffset,m=meters(),c=$("card");
 if(!m){c.innerHTML='<div class="err">Enter a distance above to see your card.</div>';return}
+if(m>100000){var jk=["Over 100 km? Bold. Your legs called, they\u2019d like a word.","Nice try. Unless you ran here from another country, that was a car.","Even marathon legends stop for snacks.","That\u2019s not a run, that\u2019s a road trip."];window._png=null;window._file=null;c.innerHTML="";var jd=document.createElement("div");jd.className="err";jd.textContent=jk[Math.floor(m/1000)%jk.length]+" The limit is 100 km (about 62 mi), so check your number.";c.appendChild(jd);return}
 var u=cur(),cmsg=$("cmsg");cmsg.textContent=u.err||"";
 if(u.err){c.innerHTML="";var ed=document.createElement("div");ed.className="err";ed.textContent=u.err;c.appendChild(ed);return}
 var n=m/u.m;if(n<0.01||n>1e12){cmsg.textContent=n<0.01?"Your run is tiny next to that object. Try something smaller.":"That\u2019s too many to count. Try something bigger.";c.innerHTML='<div class="err">Pick a different object.</div>';return}
